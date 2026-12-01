@@ -8,14 +8,14 @@ import { useOrders } from '@/store/useOrders';
 import { useCheckout } from '@/store/useCheckout';
 import { useRouter } from 'next/navigation';
 import { getSupabaseClient } from '@/lib/supabase';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ShieldCheck, Truck, CreditCard, Loader2, Tag, X, ArrowLeft } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ShieldCheck, Truck, CreditCard, Loader2, ArrowLeft } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { calculateShipping } from '@/lib/utils';
 
 export default function CheckoutSummaryPage() {
-  const { items, totalPrice, promoCode, getDiscountAmount, applyPromoCode, removePromoCode } = useCart();
+  const { items, totalPrice, getDiscountAmount } = useCart();
   const { formatPrice, currency } = useCurrency();
   const { user } = useAuth();
   const router = useRouter();
@@ -32,36 +32,12 @@ export default function CheckoutSummaryPage() {
   const [generalError, setGeneralError] = useState<string>('');
   const [isProcessing, setIsProcessing] = useState(false);
 
-  const [promoInput, setPromoInput] = useState('');
-  const [promoLoading, setPromoLoading] = useState(false);
-  const [promoMessage, setPromoMessage] = useState<{ text: string, type: 'success' | 'error' } | null>(null);
-
   // If no shipping details, redirect back to checkout
   useEffect(() => {
     if (mounted && !details.fullName) {
       router.push('/checkout');
     }
   }, [mounted, details, router]);
-
-  const handleApplyPromo = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!promoInput.trim()) return;
-    setPromoLoading(true);
-    setPromoMessage(null);
-    try {
-      const success = await applyPromoCode(promoInput.toUpperCase());
-      if (success) {
-        setPromoMessage({ text: 'Promo applied', type: 'success' });
-        setPromoInput('');
-      } else {
-        setPromoMessage({ text: 'Invalid promo code', type: 'error' });
-      }
-    } catch (err) {
-      setPromoMessage({ text: 'Error applying code', type: 'error' });
-    } finally {
-      setPromoLoading(false);
-    }
-  };
 
   const handleCheckout = async () => {
     if (!user) {
@@ -213,61 +189,10 @@ export default function CheckoutSummaryPage() {
           </div>
 
           <div className="mt-8 pt-6 border-t border-charcoal/5">
-            {!promoCode ? (
-              <form onSubmit={handleApplyPromo} className="mb-6 relative">
-                <input
-                  type="text"
-                  placeholder="Promo Code"
-                  value={promoInput}
-                  onChange={(e) => setPromoInput(e.target.value)}
-                  className="w-full bg-[#F9F9F8] border border-charcoal/10 rounded-full pl-5 pr-20 py-3 text-[10px] tracking-widest text-charcoal outline-none focus:border-bloodred/40 transition-all placeholder:text-charcoal/20"
-                />
-                <button
-                  type="submit"
-                  disabled={promoLoading || !promoInput.trim()}
-                  className="absolute right-1 top-1 bottom-1 bg-charcoal text-alabaster px-4 rounded-full text-[9px] uppercase tracking-[0.2em] font-bold disabled:opacity-30 hover:bg-bloodred transition-all"
-                >
-                  {promoLoading ? <Loader2 size={12} className="animate-spin mx-auto" /> : 'Apply'}
-                </button>
-                <AnimatePresence>
-                  {promoMessage && (
-                    <motion.p 
-                      initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-                      className={`text-[9px] uppercase tracking-widest flex items-center gap-1.5 mt-2 ml-4 ${promoMessage.type === 'error' ? 'text-bloodred' : 'text-green-600'}`}
-                    >
-                      {promoMessage.type === 'error' ? <X size={10} /> : <Tag size={10} />}
-                      {promoMessage.text}
-                    </motion.p>
-                  )}
-                </AnimatePresence>
-              </form>
-            ) : (
-              <motion.div 
-                initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }}
-                className="mb-6 flex justify-between items-center bg-bloodred/5 border border-bloodred/10 rounded-full px-5 py-3"
-              >
-                <div className="flex items-center gap-2">
-                  <Tag size={12} className="text-bloodred" />
-                  <span className="text-[9px] uppercase tracking-[0.2em] font-bold text-bloodred">{promoCode}</span>
-                </div>
-                <button 
-                  onClick={(e) => { e.preventDefault(); removePromoCode(); setPromoMessage(null); }}
-                  className="text-[9px] uppercase tracking-widest text-charcoal/40 hover:text-bloodred transition-colors flex items-center gap-1"
-                >
-                  Remove <X size={10} />
-                </button>
-              </motion.div>
-            )}
-
             <div className="space-y-2">
               <div className="flex justify-between text-[10px] text-charcoal/40 uppercase tracking-widest font-medium">
                 <span>Subtotal</span><span>{formatPrice(totalPrice())}</span>
               </div>
-              {promoCode && (
-                <div className="flex justify-between text-[10px] text-bloodred uppercase tracking-widest font-medium">
-                  <span>Discount</span><span>-{formatPrice(getDiscountAmount())}</span>
-                </div>
-              )}
               <div className="flex justify-between text-[10px] text-charcoal/40 uppercase tracking-widest font-medium">
                 <span>Shipping</span>
                 <span>{details.state.trim() ? formatPrice(shippingFee) : 'Calculated next'}</span>

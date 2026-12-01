@@ -14,15 +14,9 @@ export default function CartPage() {
     removeItem, 
     updateQuantity, 
     totalPrice, 
-    promoCode, 
-    getDiscountAmount, 
-    applyPromoCode, 
-    removePromoCode 
+    getDiscountAmount
   } = useCart();
   const { formatPrice } = useCurrency();
-  const [promoInput, setPromoInput] = useState('');
-  const [promoError, setPromoError] = useState(false);
-  const [promoSuccess, setPromoSuccess] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   React.useEffect(() => {
@@ -38,19 +32,6 @@ export default function CartPage() {
       </div>
     );
   }
-  const handleApplyPromo = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setPromoError(false);
-    setPromoSuccess(false);
-    const success = await applyPromoCode(promoInput);
-    if (success) {
-      setPromoSuccess(true);
-      setPromoInput('');
-    } else {
-      setPromoError(true);
-    }
-  };
-
   return (
     <div className="pt-28 sm:pt-36 md:pt-40 pb-20 sm:pb-32 md:pb-40 min-h-screen bg-alabaster">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
@@ -177,59 +158,12 @@ export default function CartPage() {
                   <span className="text-right">{formatPrice(0)}</span>
                 </div>
 
-                {promoCode ? (
-                  <div className="flex flex-wrap justify-between items-center gap-3 text-xs font-semibold text-bloodred uppercase tracking-wider bg-bloodred/5 p-3 rounded-sm border border-bloodred/10">
-                    <span>Discount ({promoCode})</span>
-                    <div className="flex items-center gap-2">
-                      <span>-{formatPrice(getDiscountAmount())}</span>
-                      <button 
-                        type="button"
-                        onClick={() => {
-                          removePromoCode();
-                          setPromoSuccess(false);
-                        }} 
-                        className="text-stone hover:text-bloodred p-1 font-bold underline underline-offset-2 transition-colors"
-                        title="Remove code"
-                      >
-                        [Remove]
-                      </button>
-                    </div>
-                  </div>
-                ) : null}
-
                 <div className="pt-8 border-t border-stone/10 flex flex-wrap justify-between items-center gap-4">
                   <span className="text-base sm:text-lg font-serif text-charcoal">Estimated Total</span>
                   <span className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif text-charcoal tracking-tight break-all">{formatPrice(totalPrice() - getDiscountAmount())}</span>
                 </div>
               </div>
 
-              {/* Promo Code Form */}
-              {items.length > 0 && !promoCode && (
-                <form onSubmit={handleApplyPromo} className="mb-8 pt-6 border-t border-stone/10">
-                  <div className="flex gap-2">
-                    <input 
-                      type="text" 
-                      placeholder="Enter promo code" 
-                      value={promoInput}
-                      onChange={(e) => setPromoInput(e.target.value)}
-                      className={`flex-1 bg-alabaster border px-4 py-3 text-[10px] tracking-widest font-semibold text-charcoal focus:outline-none placeholder:text-stone/30 ${
-                        promoError ? "border-bloodred text-bloodred" : "border-stone/20 focus:border-charcoal"
-                      }`}
-                    />
-                    <button 
-                      type="submit"
-                      className="bg-charcoal text-alabaster px-6 text-[10px] uppercase tracking-[0.2em] font-bold hover:bg-bloodred transition-colors"
-                    >
-                      Apply
-                    </button>
-                  </div>
-                  {promoError && (
-                    <p className="text-[9px] uppercase tracking-widest text-bloodred font-bold mt-2">
-                      Invalid Code. Try "INSTINCT" or "ARCHIVE10".
-                    </p>
-                  )}
-                </form>
-              )}
 
               {items.length > 0 ? (
                 <Link 

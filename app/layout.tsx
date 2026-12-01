@@ -11,6 +11,8 @@ import AuthListener from "@/components/AuthListener";
 import CountdownLock from "@/components/CountdownLock";
 import { clsx } from "clsx";
 
+const SITE_LOCKED = true;
+
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const syne = Syne({ subsets: ["latin"], variable: "--font-syne" });
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" });
@@ -62,24 +64,28 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={clsx(inter.variable, syne.variable, playfair.variable, mono.variable, "font-sans antialiased bg-charcoal text-alabaster overflow-x-hidden")}>
-        <CountdownLock>
-          <AuthListener />
-          <CartSlideover />
-          <NotificationToast />
-          <Navbar />
-          <main className="min-h-screen">
-            <Suspense fallback={
-              <div className="min-h-screen bg-charcoal text-alabaster flex items-center justify-center">
-                <p className="text-xs uppercase tracking-[0.3em] font-semibold text-stone animate-pulse">Loading...</p>
-              </div>
-            }>
-              <PageTransition>
-                {children}
-              </PageTransition>
-            </Suspense>
-          </main>
-          <Footer />
-        </CountdownLock>
+        {SITE_LOCKED ? (
+          <CountdownLock />
+        ) : (
+          <>
+            <AuthListener />
+            <CartSlideover />
+            <NotificationToast />
+            <Navbar />
+            <main className="min-h-screen">
+              <Suspense fallback={
+                <div className="min-h-screen bg-charcoal text-alabaster flex items-center justify-center">
+                  <p className="text-xs uppercase tracking-[0.3em] font-semibold text-stone animate-pulse">Loading...</p>
+                </div>
+              }>
+                <PageTransition>
+                  {children}
+                </PageTransition>
+              </Suspense>
+            </main>
+            <Footer />
+          </>
+        )}
       </body>
     </html>
   );
