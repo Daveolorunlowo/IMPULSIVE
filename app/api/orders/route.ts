@@ -68,6 +68,34 @@ export const POST = async (req: Request) => {
       expectedTotalPrice += expectedItemPrice * item.quantity;
     }
 
+    const uppercaseCode = promoCode?.toUpperCase()?.trim();
+    if (uppercaseCode) {
+      const staticPromos: Record<string, number> = {
+        BLACKFRIDAY: 30,
+        BF30: 30,
+        BF20: 20,
+        INSTINCT: 10,
+        ARCHIVE10: 10,
+      };
+      let discountPercentage = staticPromos[uppercaseCode] || 0;
+
+      if (!discountPercentage) {
+        const { data: promoData } = await supabase
+          .from('promo_codes')
+          .select('discount_percentage, is_active')
+          .eq('code', uppercaseCode)
+          .single();
+
+        if (promoData?.is_active) {
+          discountPercentage = promoData.discount_percentage;
+        }
+      }
+
+      if (discountPercentage > 0) {
+        expectedTotalPrice = expectedTotalPrice * (1 - discountPercentage / 100);
+      }
+    }
+
     const shippingFee = calculateShipping(
       shippingAddress?.state || '',
       `${shippingAddress?.city || ''} ${shippingAddress?.address || ''}`

@@ -11,7 +11,7 @@ import AuthListener from "@/components/AuthListener";
 import CountdownLock from "@/components/CountdownLock";
 import { clsx } from "clsx";
 
-const SITE_LOCKED = true;
+const SITE_LOCKED = false;
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const syne = Syne({ subsets: ["latin"], variable: "--font-syne" });

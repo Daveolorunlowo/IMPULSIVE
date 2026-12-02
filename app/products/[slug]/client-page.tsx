@@ -272,6 +272,8 @@ export default function ProductDetailClient({ params }: { params: Promise<{ slug
                       "text-[9px] font-mono uppercase tracking-[0.25em] font-bold px-3 py-1.5 flex items-center gap-2",
                       isSoldOut
                         ? "text-charcoal/40 bg-charcoal/5"
+                        : productData.status?.toLowerCase().includes('black friday')
+                        ? "bg-charcoal text-alabaster border border-bloodred/60 shadow-md"
                         : productData.status?.toLowerCase().includes('restock')
                         ? "bg-charcoal text-alabaster border border-charcoal/20"
                         : "text-charcoal/40 bg-charcoal/5"

@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/store/useAuth';
 import { useCurrency } from '@/store/useCurrency';
 import { useRouter } from 'next/navigation';
-import { LogOut, Package, Heart, ChevronRight, Loader2, LayoutGrid, Settings as SettingsIcon, ChevronDown, ChevronUp, Clock, Printer } from 'lucide-react';
+import { LogOut, Package, Heart, ChevronRight, Loader2, LayoutGrid, Settings as SettingsIcon, Copy, Check, ChevronDown, ChevronUp, Clock, Printer } from 'lucide-react';
 import Link from 'next/link';
 import { getSupabaseClient } from '@/lib/supabase';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -18,6 +18,7 @@ export default function DashboardPage() {
 
   const [activeTab, setActiveTab] = useState<Tab>('overview');
   const [preferredSize, setPreferredSize] = useState('M');
+  const [copied, setCopied] = useState(false);
   const [dbOrders, setDbOrders] = useState<any[]>([]);
   const [loadingOrders, setLoadingOrders] = useState(true);
   const [expandedOrder, setExpandedOrder] = useState<string | null>(null);
@@ -67,6 +68,12 @@ export default function DashboardPage() {
     trackActivity('User signed out of portal');
     logout();
     router.push('/');
+  };
+
+  const copyPromoCode = () => {
+    navigator.clipboard.writeText('INSTINCT');
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   if (!isAuthenticated || !user) {
@@ -192,17 +199,21 @@ export default function DashboardPage() {
                   <div className="border border-white/10 p-8 bg-gradient-to-br from-white/[0.03] to-transparent">
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                       <div>
-                        <h3 className="text-sm uppercase tracking-widest font-bold text-alabaster mb-2">Member Portal</h3>
-                        <p className="text-xs text-alabaster/60 font-light">Track orders, manage sizing preferences, and stay close to the next drop.</p>
+                        <h3 className="text-sm uppercase tracking-widest font-bold text-alabaster mb-2">Active Promo Code</h3>
+                        <p className="text-xs text-alabaster/60 font-light">Use this code at checkout for 10% off your entire order.</p>
                       </div>
-                      <Link href="/shop" className="border border-white/20 hover:border-bloodred hover:text-bloodred px-6 py-3 text-[9px] uppercase tracking-widest transition-colors">
-                        Shop Collection
-                      </Link>
+                      <button
+                        onClick={copyPromoCode}
+                        className="flex items-center gap-3 border border-white/20 hover:border-bloodred hover:text-bloodred px-6 py-3 transition-colors group"
+                      >
+                        <span className="font-mono text-sm tracking-wider">INSTINCT</span>
+                        {copied ? <Check size={16} className="text-emerald-500" /> : <Copy size={16} className="text-stone group-hover:text-bloodred" />}
+                      </button>
                     </div>
                   </div>
                 ) : (
                   <div className="border border-white/5 bg-white/[0.01] p-8 text-center border-dashed">
-                    <p className="text-xs text-alabaster/50 font-light mb-4">Place an order to start tracking purchases in your member portal.</p>
+                    <p className="text-xs text-alabaster/50 font-light mb-4">Place your first order to unlock exclusive member promo codes.</p>
                     <Link href="/shop" className="text-[10px] uppercase tracking-widest font-bold text-bloodred hover:text-alabaster transition-colors">
                       Shop Now →
                     </Link>

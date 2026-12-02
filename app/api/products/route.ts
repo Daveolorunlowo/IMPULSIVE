@@ -18,7 +18,7 @@ const toCamelCase = (dbProduct: any, hardcodedList: any[] = []) => {
     name: dbProduct.name,
     category: dbProduct.category,
     price: match?.price !== undefined ? match.price : Number(dbProduct.price),
-    originalPrice: match?.originalPrice,
+    originalPrice: match?.originalPrice ?? dbProduct.original_price,
     description: dbProduct.description,
     mainImage: dbProduct.main_image,
     hoverImage: dbProduct.hover_image,
