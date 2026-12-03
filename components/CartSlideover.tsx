@@ -9,7 +9,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 export default function CartSlideover() {
-  const { isOpen, toggleCart, items, removeItem, updateQuantity, clearCart, totalPrice, promoCode, getDiscountAmount } = useCart();
+  const { isOpen, toggleCart, items, removeItem, updateQuantity, clearCart, totalPrice } = useCart();
   const { formatPrice } = useCurrency();
   
   return (
@@ -121,15 +121,9 @@ export default function CartSlideover() {
                     <span className="text-[10px] uppercase tracking-widest font-bold text-stone">Subtotal</span>
                     <span className="text-xl font-serif text-alabaster">{formatPrice(totalPrice())}</span>
                   </div>
-                  {promoCode && (
-                    <div className="flex justify-between items-baseline text-bloodred">
-                      <span className="text-[10px] uppercase tracking-widest font-bold">Discount ({promoCode})</span>
-                      <span className="text-lg font-serif">-{formatPrice(getDiscountAmount())}</span>
-                    </div>
-                  )}
                   <div className="flex justify-between items-baseline border-t border-alabaster/10 pt-2 mt-2">
                     <span className="text-[10px] uppercase tracking-widest font-bold text-alabaster">Total</span>
-                    <span className="text-2xl font-serif text-bloodred">{formatPrice(totalPrice() - getDiscountAmount())}</span>
+                    <span className="text-2xl font-serif text-bloodred">{formatPrice(totalPrice())}</span>
                   </div>
                 </div>
                 <div className="space-y-4">

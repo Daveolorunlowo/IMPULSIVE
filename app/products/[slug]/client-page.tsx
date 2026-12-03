@@ -240,23 +240,9 @@ export default function ProductDetailClient({ params }: { params: Promise<{ slug
                 </h1>
                 
                 <div className="flex items-center gap-6 flex-wrap">
-                  {productData.originalPrice && productData.originalPrice > productData.price ? (
-                    <div className="flex items-center gap-4" suppressHydrationWarning>
-                      <span className="text-2xl font-serif text-stone/60 line-through">
-                        {formatPrice(productData.originalPrice)}
-                      </span>
-                      <span className="text-4xl font-serif text-bloodred font-bold">
-                        {formatPrice(productData.price)}
-                      </span>
-                      <span className="bg-bloodred text-white font-mono text-[9px] uppercase tracking-[0.2em] font-bold px-2.5 py-1 shadow-sm">
-                        -{Math.round(((productData.originalPrice - productData.price) / productData.originalPrice) * 100)}%
-                      </span>
-                    </div>
-                  ) : (
-                    <span className="text-4xl font-serif text-stone" suppressHydrationWarning>
-                      {formatPrice(productData.price)}
-                    </span>
-                  )}
+                  <span className="text-4xl font-serif text-stone" suppressHydrationWarning>
+                    {formatPrice(productData.price)}
+                  </span>
                   
                   {/* Reviews aggregate pill */}
                   {productReviews.length > 0 && (
@@ -272,8 +258,6 @@ export default function ProductDetailClient({ params }: { params: Promise<{ slug
                       "text-[9px] font-mono uppercase tracking-[0.25em] font-bold px-3 py-1.5 flex items-center gap-2",
                       isSoldOut
                         ? "text-charcoal/40 bg-charcoal/5"
-                        : productData.status?.toLowerCase().includes('black friday')
-                        ? "bg-charcoal text-alabaster border border-bloodred/60 shadow-md"
                         : productData.status?.toLowerCase().includes('restock')
                         ? "bg-charcoal text-alabaster border border-charcoal/20"
                         : "text-charcoal/40 bg-charcoal/5"

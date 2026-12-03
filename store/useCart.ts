@@ -93,36 +93,15 @@ export const useCart = create<CartState>()(
         return get().items.reduce((total, item) => total + item.price * item.quantity, 0);
       },
       applyPromoCode: async (code) => {
-        const uppercaseCode = code.toUpperCase().trim();
-        try {
-          const res = await fetch('/api/cart/validate-promo', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ code: uppercaseCode })
-          });
-
-          if (!res.ok) {
-            set({ promoCode: null, discountRate: 0 });
-            return false;
-          }
-
-          const data = await res.json();
-          if (data.success) {
-            const rate = data.discount_percentage / 100;
-            set({ promoCode: uppercaseCode, discountRate: rate });
-            return true;
-          }
-          return false;
-        } catch (error) {
-          console.error('[useCart] Failed to apply promo code:', error);
-          return false;
-        }
+        void code;
+        set({ promoCode: null, discountRate: 0 });
+        return false;
       },
       removePromoCode: () => {
         set({ promoCode: null, discountRate: 0 });
       },
       getDiscountAmount: () => {
-        return get().totalPrice() * get().discountRate;
+        return 0;
       },
       syncWithCloud: async () => {
         try {
@@ -179,6 +158,12 @@ export const useCart = create<CartState>()(
     {
       name: 'impulsive-cart-v3', // Bump version for schema change
       storage: createJSONStorage(() => localStorage),
+      merge: (persistedState, currentState) => ({
+        ...(currentState as CartState),
+        ...((persistedState as Partial<CartState>) || {}),
+        promoCode: null,
+        discountRate: 0,
+      }),
     }
   )
 );

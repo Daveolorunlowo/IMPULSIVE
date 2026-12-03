@@ -16,7 +16,6 @@ interface ProductCardProps {
   slug: string;
   name: string;
   price: number;
-  originalPrice?: number;
   mainImage: string;
   hoverImage: string;
   images: string[];
@@ -32,7 +31,6 @@ export default function ProductCard({
   slug,
   name,
   price,
-  originalPrice,
   mainImage,
   hoverImage,
   images,
@@ -130,13 +128,6 @@ export default function ProductCard({
                 </span>
               </div>
             )}
-            {originalPrice && originalPrice > price && (
-              <div className="absolute top-3 right-3 z-10 pointer-events-none">
-                <span className="bg-bloodred text-white font-mono text-[8px] uppercase tracking-[0.2em] font-bold px-2 py-0.5 shadow-md">
-                  -{Math.round(((originalPrice - price) / originalPrice) * 100)}%
-                </span>
-              </div>
-            )}
           </div>
         </Link>
 
@@ -196,20 +187,9 @@ export default function ProductCard({
         <h3 className="text-sm sm:text-base md:text-xl font-serif text-alabaster group-hover:text-bloodred transition-colors duration-500 line-clamp-1">
           {name}
         </h3>
-        {originalPrice && originalPrice > price ? (
-          <div className="flex items-center gap-2.5 font-mono" suppressHydrationWarning>
-            <span className="text-[10px] font-medium line-through text-alabaster/35">
-              {formatPrice(originalPrice)}
-            </span>
-            <span className="text-[10px] font-bold tracking-widest text-bloodred">
-              {formatPrice(price)}
-            </span>
-          </div>
-        ) : (
-          <p className="text-[10px] font-mono font-semibold tracking-widest text-bloodred" suppressHydrationWarning>
-            {formatPrice(price)}
-          </p>
-        )}
+        <p className="text-[10px] font-mono font-semibold tracking-widest text-bloodred" suppressHydrationWarning>
+          {formatPrice(price)}
+        </p>
       </Link>
     </motion.div>
   );

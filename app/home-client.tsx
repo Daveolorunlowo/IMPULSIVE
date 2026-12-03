@@ -119,8 +119,8 @@ export default function HomeClient() {
             transition={{ delay: 0.3, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
             className="text-6xl sm:text-7xl md:text-8xl lg:text-[7vw] font-black uppercase leading-[0.85] tracking-tighter mb-6 sm:mb-8"
           >
-            <span className="block text-white">BLACK</span>
-            <span className="block" style={{ WebkitTextStroke: '2px #800000', color: 'transparent' }}>FRIDAY</span>
+            <span className="block text-white">WEAR</span>
+            <span className="block" style={{ WebkitTextStroke: '2px #800000', color: 'transparent' }}>IMPULSIVE</span>
           </motion.h1>
 
           <motion.div
@@ -145,13 +145,13 @@ export default function HomeClient() {
       {/* ─── SECTION 2: MANIFESTO ─── */}
       <section className="relative py-20 sm:py-28 md:py-40 px-4 sm:px-8 md:px-16 overflow-hidden bg-[#080808] border-t border-bloodred/20">
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
-          <span className="text-[30vw] font-black text-white/[0.02] leading-none">BF</span>
+          <span className="text-[30vw] font-black text-white/[0.02] leading-none">NEW</span>
         </div>
         <div className="relative z-10 max-w-5xl">
           <div className="flex items-center gap-3 mb-6">
             <span className="w-8 h-[1px] bg-bloodred" />
             <span className="font-mono text-[10px] uppercase tracking-[0.5em] text-bloodred font-bold">
-              01 // THE BLACK FRIDAY PROTOCOL
+              THE IMPULSIVE LOOK
             </span>
           </div>
           <motion.h2
@@ -161,11 +161,7 @@ export default function HomeClient() {
             transition={{ duration: 0.8 }}
             className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black uppercase leading-[0.9] tracking-tighter text-white mb-6 sm:mb-8"
           >
-            BLACK FRIDAY.
-            <br />
-            <span className="text-bloodred">MASSIVE DISCOUNT.</span>
-            <br />
-            <span style={{ WebkitTextStroke: '1px rgba(255,255,255,0.4)', color: 'transparent' }}>SAME EXPERIENCE.</span>
+            MADE TO STAND OUT.
           </motion.h2>
         </div>
       </section>
@@ -177,7 +173,7 @@ export default function HomeClient() {
             <div>
               <div className="flex items-center gap-2 mb-3 font-mono text-[9px] uppercase tracking-[0.4em] text-bloodred font-bold">
                 <span className="w-1.5 h-1.5 rounded-full bg-bloodred animate-pulse" />
-                <span>02 // THE BLACK FRIDAY VAULT</span>
+                <span>02 // THE CURRENT COLLECTION</span>
               </div>
               <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter leading-[0.9] text-white">
                 OUR<br/>PIECES
@@ -228,13 +224,7 @@ export default function HomeClient() {
                         </span>
                       </div>
                     )}
-                    {product.originalPrice && product.originalPrice > product.price ? (
-                      <div className="absolute top-2 sm:top-3 right-2 sm:right-3 z-10 pointer-events-none">
-                        <span className="bg-bloodred text-white font-mono text-[7px] sm:text-[8px] uppercase tracking-[0.2em] font-bold px-1.5 sm:px-2 py-0.5 shadow-md">
-                          -{Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}%
-                        </span>
-                      </div>
-                    ) : product.stock !== undefined && product.stock <= 10 && product.stock > 0 ? (
+                    {product.stock !== undefined && product.stock <= 10 && product.stock > 0 ? (
                       <div className="absolute top-2 sm:top-3 right-2 sm:right-3 z-10 pointer-events-none">
                         <span className="bg-black/90 border border-white/20 text-white font-mono text-[7px] sm:text-[8px] uppercase tracking-[0.2em] font-bold px-2 sm:px-2.5 py-0.5 sm:py-1 flex items-center gap-1 shadow-md">
                           <span className="w-1 h-1 rounded-full bg-white animate-pulse" />
@@ -253,20 +243,9 @@ export default function HomeClient() {
                       {product.name}
                     </h3>
                     <div className="flex items-center justify-between">
-                      {product.originalPrice && product.originalPrice > product.price ? (
-                        <div className="flex items-baseline gap-1.5 sm:gap-2 font-mono" suppressHydrationWarning>
-                          <span className="text-white/40 font-medium text-[10px] sm:text-xs line-through">
-                            {formatPrice(product.originalPrice)}
-                          </span>
-                          <span className="text-bloodred font-black text-xs sm:text-sm">
-                            {formatPrice(product.price)}
-                          </span>
-                        </div>
-                      ) : (
-                        <span className="text-bloodred font-black text-xs sm:text-sm font-mono" suppressHydrationWarning>
-                          {formatPrice(product.price)}
-                        </span>
-                      )}
+                      <span className="text-bloodred font-black text-xs sm:text-sm font-mono" suppressHydrationWarning>
+                        {formatPrice(product.price)}
+                      </span>
                       <div className="flex gap-1">
                         {product.sizes?.slice(0, 3).map((s: string) => (
                           <span key={s} className="text-[7px] text-white/30 uppercase font-bold">{s}</span>
@@ -302,8 +281,8 @@ export default function HomeClient() {
             transition={{ repeat: Infinity, duration: 20, ease: 'linear' }}
             className="whitespace-nowrap text-[18vw] font-black uppercase text-black/10 leading-none"
           >
-            BLACK FRIDAY // WEAR IMPULSIVE // BLACK FRIDAY // WEAR IMPULSIVE //&nbsp;
-            BLACK FRIDAY // WEAR IMPULSIVE // BLACK FRIDAY // WEAR IMPULSIVE //&nbsp;
+            WEAR IMPULSIVE // WEAR IMPULSIVE // WEAR IMPULSIVE //&nbsp;
+            WEAR IMPULSIVE // WEAR IMPULSIVE // WEAR IMPULSIVE //&nbsp;
           </motion.div>
         </div>
         <div className="relative z-10 text-center px-4 sm:px-6">
@@ -313,11 +292,11 @@ export default function HomeClient() {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <span className="text-[9px] uppercase tracking-[0.6em] text-black/60 font-bold block mb-4 sm:mb-6 font-mono">03 // ANNUAL EVENT</span>
+            <span className="text-[9px] uppercase tracking-[0.6em] text-black/60 font-bold block mb-4 sm:mb-6 font-mono">03 // IMPULSIVE WORLDWIDE</span>
             <h2 className="text-5xl sm:text-7xl md:text-8xl lg:text-[10vw] font-black uppercase leading-[0.85] tracking-tighter text-black">
-              BLACK<br/>FRIDAY.
+              WEAR<br/>IMPULSIVE.
             </h2>
-            <p className="mt-4 sm:mt-6 text-black/70 text-xs uppercase tracking-[0.4em] font-bold font-mono">The vault is fully unlocked.</p>
+            <p className="mt-4 sm:mt-6 text-black/70 text-xs uppercase tracking-[0.4em] font-bold font-mono">The collection is fully unlocked.</p>
             <Link
               href="/shop"
               className="mt-8 sm:mt-12 inline-block bg-black text-white px-8 sm:px-10 py-4 sm:py-5 text-[9px] sm:text-[10px] uppercase tracking-[0.3em] font-black hover:bg-white hover:text-black transition-all duration-300"
@@ -341,7 +320,7 @@ export default function HomeClient() {
         </div>
 
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
-          <span className="text-[20vw] font-black text-white/[0.015] leading-none uppercase">BF</span>
+          <span className="text-[20vw] font-black text-white/[0.015] leading-none uppercase">VIP</span>
         </div>
 
         <div className="relative z-10 text-center max-w-2xl mx-auto">
@@ -357,12 +336,8 @@ export default function HomeClient() {
               <div className="w-8 sm:w-12 h-[1px] bg-bloodred" />
             </div>
             <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-[7vw] font-black uppercase leading-[0.85] tracking-tighter text-white mb-4 sm:mb-6">
-              BLACK FRIDAY<br/><span className="text-bloodred">VIP.</span>
+              INNER CIRCLE<br/><span className="text-bloodred">VIP.</span>
             </h2>
-            <p className="text-white/40 text-xs uppercase tracking-[0.3em] mb-8 sm:mb-14 max-w-sm mx-auto leading-relaxed font-mono">
-              Exclusive early access to secret drops, archival restocks & private member releases.
-            </p>
-
             <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row gap-2 sm:gap-0 w-full max-w-md mx-auto">
               <input
                 type="email"
