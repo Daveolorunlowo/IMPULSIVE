@@ -117,7 +117,7 @@ export default function HomeClient() {
             initial={{ opacity: 0, y: 60 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="text-6xl sm:text-7xl md:text-8xl lg:text-[7vw] font-black uppercase leading-[0.85] tracking-tighter mb-6 sm:mb-8"
+            className="text-[clamp(1.5rem,9vw,7rem)] sm:text-[clamp(2rem,8vw,7rem)] md:text-[clamp(3rem,7vw,8rem)] lg:text-[7vw] font-black uppercase leading-[0.85] tracking-tighter mb-6 sm:mb-8"
           >
             <span className="block text-white">WEAR</span>
             <span className="block" style={{ WebkitTextStroke: '2px #800000', color: 'transparent' }}>IMPULSIVE</span>
@@ -292,14 +292,14 @@ export default function HomeClient() {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <span className="text-[9px] uppercase tracking-[0.6em] text-black/60 font-bold block mb-4 sm:mb-6 font-mono">03 // IMPULSIVE WORLDWIDE</span>
-            <h2 className="text-5xl sm:text-7xl md:text-8xl lg:text-[10vw] font-black uppercase leading-[0.85] tracking-tighter text-black">
+            <span className="text-[8px] sm:text-[9px] uppercase tracking-[0.25em] sm:tracking-[0.6em] text-black/60 font-bold block mb-4 sm:mb-6 font-mono">03 // IMPULSIVE WORLDWIDE</span>
+            <h2 className="text-[clamp(1.5rem,8.5vw,10rem)] font-black uppercase leading-[0.9] tracking-tighter text-black">
               WEAR<br/>IMPULSIVE.
             </h2>
-            <p className="mt-4 sm:mt-6 text-black/70 text-xs uppercase tracking-[0.4em] font-bold font-mono">The collection is fully unlocked.</p>
+            <p className="mt-4 sm:mt-6 px-2 text-black/70 text-[10px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.4em] leading-relaxed font-bold font-mono">The collection is fully unlocked.</p>
             <Link
               href="/shop"
-              className="mt-8 sm:mt-12 inline-block bg-black text-white px-8 sm:px-10 py-4 sm:py-5 text-[9px] sm:text-[10px] uppercase tracking-[0.3em] font-black hover:bg-white hover:text-black transition-all duration-300"
+              className="mt-8 sm:mt-12 inline-block bg-black text-white px-5 sm:px-10 py-4 sm:py-5 text-[8px] sm:text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.3em] font-black hover:bg-white hover:text-black transition-all duration-300"
             >
               Shop The Collection →
             </Link>
